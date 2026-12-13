@@ -99,13 +99,16 @@ sequenceDiagram
 
 ~~~mermaid
 flowchart TD
-    TASK["已确定任务、题目和答案/评分依据"]
+    ITEM["AI 生成的候选题目（非权威）"]
+    ITEMCHECK["独立检查题目有效性 / 歧义"]
+    BASIS["独立、可追溯的答案依据"]
+    RUBRIC["作答前确定并固定的评分规则 / 任务版本"]
     RESPONSE["孩子原始回答 / 作品"]
     META["提示等级、重试、独立性、时间、课程版本"]
-    RAW["形成不可被模型覆盖的原始证据记录"]
-    CHECK["规则系统检查题目有效性与证据完整性"]
-    AIHELP["必要时 AI 辅助解释回答或提出错误类型候选"]
-    REVIEW["规则约束下的评分/复核"]
+    RAW["分别保存题目、依据、评分规则与原始证据"]
+    CHECK["规则系统核验关联、版本、完整性和授权"]
+    AIHELP["可选：AI 辅助分析开放式回答 / 错误候选"]
+    REVIEW["依据预先固定规则进行评分/复核"]
     VALID["有效证据"]
     INVALID["无效或待复核证据"]
     AGG["结合历史证据和六维观察"]
@@ -113,12 +116,21 @@ flowchart TD
     HISTORY["保存状态变更原因、规则版本和证据引用"]
     PLANET["知识星球只读更新"]
     REPORT["家长报告按授权展示证据摘要"]
-    TASK --> RESPONSE
+    ITEM --> ITEMCHECK
+    ITEMCHECK --> BASIS
+    BASIS --> RUBRIC
+    RUBRIC --> RESPONSE
+    ITEM --> RAW
+    BASIS --> RAW
+    RUBRIC --> RAW
     RESPONSE --> RAW
     META --> RAW
     RAW --> CHECK
+    ITEMCHECK --> CHECK
     CHECK --> AIHELP
     AIHELP --> REVIEW
+    BASIS --> REVIEW
+    RUBRIC --> REVIEW
     REVIEW --> VALID
     REVIEW --> INVALID
     VALID --> AGG
@@ -212,6 +224,8 @@ flowchart TD
 ### 4.1 身份、档案选择与授权是不同步骤
 
 选择某个孩子的档案，只代表选择目标学习者空间，不代表当前操作者已完成真实身份确认，也不代表已获准访问该学习者数据。必须分别处理当前操作者身份、目标学习者身份和本次操作授权。家庭关系、共用设备、头像、姓名、前端页面和最近使用记录均不能单独证明真实身份或授权。首发孩子模式保持简单友好；儿童身份确认方式（如简单 PIN、设备个人档案或其他轻量方式）待后续产品设计决定，不得擅自要求复杂密码。
+
+长期扩展原则：学习者身份不永久依附于监护人；成年人可在未来自主创建和管理学习档案、自行确认目标，家庭关系与学习者身份分开管理，并可按合法授权扩展教师等角色。这些是架构扩展空间，不要求首发实现成年人、教师或学校功能。
 
 ### 4.2 每次请求的身份链
 
