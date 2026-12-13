@@ -252,7 +252,8 @@ sequenceDiagram
     participant Jobs as 后台任务/模型/同步
 
     User->>IAM: 请求进入学习者空间
-    IAM->>IAM: 验证操作者与目标学习者关系
+    IAM->>IAM: 分别确认操作者身份、目标学习者身份及本次操作授权
+    Note over IAM: 选择档案仅确定目标空间，不代表身份确认或授权
     IAM-->>Session: 授权新的学习者上下文
     Session->>Session: 结束旧上下文并使旧缓存失效
     Session->>Data: 只加载新学习者授权数据
