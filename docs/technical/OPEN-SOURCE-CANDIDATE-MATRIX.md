@@ -1,6 +1,7 @@
 # Lumi 微光｜开源技术候选项目矩阵
 
 > 调研日期：2026-12-13  
+> 指定产品基线：`88c4829e5b56fe76d740a3feaacf0c03b7960a4a`（`docs/product-architecture-boundary-clarification`）  
 > 统计说明：Stars/Forks 为本次调研时 GitHub 页面/API 快照，动态变化；最近推送和 Release 日期以仓库可见信息为准。没有独立 Release 或许可证未被 GitHub 识别时明确标注。适配度是 Lumi 场景判断，不是项目质量排名。
 
 ## 1. 桌面应用与前端
@@ -117,3 +118,7 @@
 5. RxDB 的核心 Apache-2.0 不代表其生产 SQLite Storage 也完全免费开源。
 6. Rive runtime MIT 不代表 Rive Editor/导出套餐免费无条件。
 7. 本矩阵没有把所有候选项目全部安装运行；兼容性描述是官方文档/仓库证据加产品适配判断，需在实施前进行 PoC。
+
+## 9. 停止点
+
+本矩阵属于技术调研文档，未经产品负责人审核不构成技术批准。未授权应用代码修改、依赖安装、原型、安装包或开发；不得合并 PR #1 至 #5。
