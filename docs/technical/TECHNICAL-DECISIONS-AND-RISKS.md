@@ -2,6 +2,7 @@
 
 > 调研编号：TECHNICAL-SOLUTION-RESEARCH-01  
 > 调研日期：2026-12-13  
+> 指定产品基线：`88c4829e5b56fe76d740a3feaacf0c03b7960a4a`（`docs/product-architecture-boundary-clarification`）  
 > 指定产品基线：`88c4829e5b56fe76d740a3feaacf0c03b7960a4a`  
 > 状态：负责人待审核；本文不构成已批准技术冻结。
 
@@ -243,3 +244,10 @@
 - 不开始架构实施或应用开发。
 
 最终方案必须由 Lumi 产品负责人审核批准。
+
+## 11. 主要官方资料
+
+- [Tauri 2 releases](https://github.com/tauri-apps/tauri/releases)；[Tauri capabilities](https://v2.tauri.app/security/capabilities/)；[WebView2](https://tauri.app/reference/webview-versions/)；[updater signing](https://v2.tauri.app/plugin/updater/)。
+- [PowerSync Tauri SDK status](https://github.com/powersync-ja/powersync-js/blob/main/packages/tauri/README.md)；[PowerSync licensing](https://powersync.com/legal/licensing-terms)；[Electric sync model](https://electric.ax/sync/postgres-sync)；[RxDB SQLite storage licensing context](https://github.com/pubkey/rxdb/blob/master/docs-src/docs/quickstart.md)。
+- [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro)；[Rive pricing/export terms](https://rive.app/pricing)；[SQLite backup](https://sqlite.org/backup.html)。
+
