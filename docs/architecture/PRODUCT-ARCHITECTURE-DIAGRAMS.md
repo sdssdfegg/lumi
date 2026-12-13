@@ -137,8 +137,9 @@ flowchart TB
     SKILLS["讲解 / 故事 / 趣味出题 / 兴趣适配 / 价值引导"]
     CANDIDATE["候选题目 / 讲解 / 故事 / 互动参数"]
     ITEMCHECK["独立题目有效性检查"]
+    SOURCE["课程资料 / 可靠知识来源"]
     BASIS["独立、可追溯的答案依据"]
-    RUBRIC["作答前固定的评分规则 / 任务版本"]
+    RUBRIC["依据任务目标与独立依据预先固定的评分规则 / 任务版本"]
     QUALITY["按风险分层检查与关键依据核验"]
     CHILD["孩子看到的探险互动"]
     RESULT["孩子原始回答 / 作品"]
@@ -151,7 +152,8 @@ flowchart TB
     ROUTER --> SKILLS
     SKILLS --> CANDIDATE
     CANDIDATE --> ITEMCHECK
-    ITEMCHECK --> BASIS
+    SOURCE --> BASIS
+    ITEMCHECK --> RUBRIC
     BASIS --> RUBRIC
     RUBRIC --> QUALITY
     QUALITY --> CHILD
