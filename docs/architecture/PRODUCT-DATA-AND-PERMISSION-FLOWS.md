@@ -101,8 +101,10 @@ sequenceDiagram
 flowchart TD
     ITEM["AI 生成的候选题目（非权威）"]
     ITEMCHECK["独立检查题目有效性 / 歧义"]
+    SOURCE["课程资料 / 可靠知识来源（独立于出题模型）"]
     BASIS["独立、可追溯的答案依据"]
-    RUBRIC["作答前确定并固定的评分规则 / 任务版本"]
+    RUBRIC["依据任务目标与独立依据作答前固定的评分规则 / 任务版本"]
+    TASK["题目、依据与评分规则通过检查后形成任务"]
     RESPONSE["孩子原始回答 / 作品"]
     META["提示等级、重试、独立性、时间、课程版本"]
     RAW["分别保存题目、依据、评分规则与原始证据"]
@@ -117,9 +119,12 @@ flowchart TD
     PLANET["知识星球只读更新"]
     REPORT["家长报告按授权展示证据摘要"]
     ITEM --> ITEMCHECK
-    ITEMCHECK --> BASIS
+    SOURCE --> BASIS
+    ITEMCHECK --> TASK
     BASIS --> RUBRIC
-    RUBRIC --> RESPONSE
+    ITEMCHECK --> RUBRIC
+    RUBRIC --> TASK
+    TASK --> RESPONSE
     ITEM --> RAW
     BASIS --> RAW
     RUBRIC --> RAW
