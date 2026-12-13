@@ -135,10 +135,15 @@ flowchart TB
     ROUTER["AI 技能选择与调度"]
     MEIMEI["咩咩伙伴人格与对话"]
     SKILLS["讲解 / 故事 / 趣味出题 / 兴趣适配 / 价值引导"]
-    CANDIDATE["候选讲解、题目、故事和互动参数"]
-    QUALITY["内容风险检查与依据核验"]
+    CANDIDATE["候选题目 / 讲解 / 故事 / 互动参数"]
+    ITEMCHECK["独立题目有效性检查"]
+    SOURCE["课程资料 / 可靠知识来源"]
+    BASIS["独立、可追溯的答案依据"]
+    RUBRIC["依据任务目标与独立依据、在孩子作答前固定的评分规则 / 任务版本"]
+    QUALITY["按风险分层检查与关键依据核验"]
     CHILD["孩子看到的探险互动"]
-    RESULT["孩子回答 / 作品 / 反馈"]
+    RESULT["孩子原始回答 / 作品"]
+    AIHELP["AI 辅助分析开放式回答 / 错误候选"]
     EVIDENCE["规则系统接收并验证证据"]
     MASTERY["规则系统计算掌握状态"]
     RULE --> CONTEXT
@@ -146,10 +151,18 @@ flowchart TB
     MEIMEI <--> ROUTER
     ROUTER --> SKILLS
     SKILLS --> CANDIDATE
-    CANDIDATE --> QUALITY
+    CANDIDATE --> ITEMCHECK
+    SOURCE --> BASIS
+    ITEMCHECK --> RUBRIC
+    BASIS --> RUBRIC
+    RUBRIC --> QUALITY
     QUALITY --> CHILD
     CHILD --> RESULT
-    RESULT --> EVIDENCE
+    RESULT --> AIHELP
+    AIHELP --> EVIDENCE
+    ITEMCHECK --> EVIDENCE
+    BASIS --> EVIDENCE
+    RUBRIC --> EVIDENCE
     RULE --> EVIDENCE
     EVIDENCE --> MASTERY
 ~~~
@@ -193,17 +206,21 @@ flowchart TD
 ~~~mermaid
 flowchart TB
     FAMILY["家庭空间"]
-    G1["监护人授权"]
+    G1["监护人授权关系"]
+    ACTOR["当前操作者身份（需确认）"]
+    PROFILE["选择目标学习者档案"]
+    TARGET["目标学习者身份"]
+    AUTHZ["按操作者 + 目标学习者 + 操作目的校验授权"]
     L1["学习者 A"]
     L2["学习者 B"]
     A["A 的独立数据域"]
     B["B 的独立数据域"]
     A1["对话 / 记忆 / 兴趣"]
-    A2["目标 / 课程 / 证据 / 掌握"]
+    A2["目标 / 课程 / 题目 / 答案依据 / 评分 / 证据 / 掌握"]
     A3["作品 / 生活关注 / 报告"]
     A4["缓存 / 后台任务 / 离线队列 / 备份"]
     B1["对话 / 记忆 / 兴趣"]
-    B2["目标 / 课程 / 证据 / 掌握"]
+    B2["目标 / 课程 / 题目 / 答案依据 / 评分 / 证据 / 掌握"]
     B3["作品 / 生活关注 / 报告"]
     B4["缓存 / 后台任务 / 离线队列 / 备份"]
     CHECK["每次访问均校验学习者归属与授权"]
@@ -220,12 +237,16 @@ flowchart TB
     B --> B2
     B --> B3
     B --> B4
-    G1 --> CHECK
+    ACTOR --> AUTHZ
+    PROFILE --> TARGET
+    TARGET --> AUTHZ
+    G1 --> AUTHZ
+    AUTHZ --> CHECK
     CHECK --> A
     CHECK --> B
 ~~~
 
-此图表达逻辑隔离边界，不代表具体数据库或存储分区方案。家庭内的监护授权需要进一步细化为具体可访问的数据范围。
+此图表达逻辑隔离边界，不代表具体数据库或存储分区方案。选择档案只确定目标学习者空间，不证明操作者真实身份或授予访问权；家庭关系、共用设备和前端状态均不能替代逐项授权。学习者身份在基础产品模型中不永久依附于监护人；成年人自主学习和教师等角色属于长期扩展原则，不代表首发立即实现。
 
 ## 6. 在线与离线连续性图
 
