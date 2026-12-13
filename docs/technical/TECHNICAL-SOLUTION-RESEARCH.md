@@ -474,3 +474,14 @@ Tauri updater 要求更新签名；私钥绝不能放入仓库、客户端或普
 Electron 保留为备选。PowerSync 保留为未来同步 PoC 候选。Electric 适合未来 Postgres 数据投影/实时只读同步的专项评估。RxDB 不建议作为首发 SQLite 方案。CRDT 不作为默认同步机制。
 
 **本报告仅提供技术决策建议，不代表技术方案已获批准。** 完成产品负责人审核之前，不得据此开始技术架构实施、技术依赖安装、原型或应用开发。
+
+## 15. 主要一手资料索引
+
+- [Tauri WebView2 versions](https://tauri.app/reference/webview-versions/)；[Windows prerequisites](https://v2.tauri.app/start/prerequisites/)；[capabilities security model](https://v2.tauri.app/security/capabilities/)；[Windows installer/WebView2 deployment](https://tauri.app/distribute/windows-installer/)；[updater signatures](https://v2.tauri.app/plugin/updater/)；[Windows code signing](https://tauri.app/distribute/sign/windows/)。
+- [Tauri 2.13.0 release](https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.13.0)；[Electron releases](https://github.com/electron/electron/releases)；[Electron Windows support](https://github.com/electron/electron#platform-support)。
+- [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro)；[Windows 10 ESU](https://www.microsoft.com/en-us/windows/extended-security-updates)。
+- [SQLite license](https://github.com/sqlite/sqlite/blob/master/LICENSE.md)；[SQLite Online Backup API](https://sqlite.org/backup.html)；[SQLx](https://github.com/transact-rs/sqlx)；[rusqlite](https://github.com/rusqlite/rusqlite)；[SQLCipher](https://github.com/sqlcipher/sqlcipher)。
+- [PowerSync Tauri SDK README](https://github.com/powersync-ja/powersync-js/blob/main/packages/tauri/README.md)；[PowerSync licensing](https://powersync.com/legal/licensing-terms)；[Electric Postgres sync](https://electric.ax/sync/postgres-sync)；[RxDB SQLite storage](https://github.com/pubkey/rxdb/blob/master/docs-src/docs/quickstart.md)。
+- [Vercel AI SDK](https://github.com/vercel/ai)；[AI SDK Apache-2.0 license](https://github.com/vercel/ai/blob/main/LICENSE)；[LangChain.js](https://github.com/langchain-ai/langchainjs)；[LangGraph.js](https://github.com/langchain-ai/langgraphjs)；[Zod](https://github.com/colinhacks/zod)。
+- [Rive React runtime](https://github.com/rive-app/rive-react)；[Rive runtime MIT license](https://github.com/rive-app/help-center/blob/master/runtimes/overview.md)；[Rive Editor pricing/export terms](https://rive.app/pricing)；[Lottie Web](https://github.com/airbnb/lottie-web)。
+- [Vitest](https://github.com/vitest-dev/vitest)；[Playwright](https://github.com/microsoft/playwright)；[Tauri WebDriver testing](https://tauri.app/develop/tests/webdriver/)；[Electron automated testing](https://www.electronjs.org/docs/latest/tutorial/automated-testing)；[Tauri Action](https://github.com/tauri-apps/tauri-action)。
