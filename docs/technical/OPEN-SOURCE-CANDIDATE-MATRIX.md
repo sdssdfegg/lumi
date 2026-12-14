@@ -14,7 +14,7 @@
 | Radix Primitives | https://github.com/radix-ui/primitives | MIT | 官方仓库持续维护 | 无障碍基础交互、弹层、菜单 | 低层组件需自建视觉系统 | **选择性采用** |
 | shadcn/ui | https://github.com/shadcn-ui/ui | MIT | 官方仓库持续维护 | 可复制组件源码 | 复制后由 Lumi 维护，不是完整 UI 运行时框架 | **选择性采用** |
 | Workbox | https://github.com/GoogleChrome/workbox | MIT | GoogleChrome 仓库；官方说明由 Chrome Aurora 团队维护 | Service Worker precache/runtime caching | 缓存策略需要 Lumi 自己定义；不负责业务数据同步 | **PWA 资源缓存采用候选** |
-| Dexie.js | https://github.com/dexie/Dexie.js | Apache-2.0 | 官方仓库公开维护记录；README/Release 动态更新 | IndexedDB Promise API、索引、事务、版本迁移 | 仍受浏览器存储配额、驱逐、私密模式和用户清理影响 | **首发 IndexedDB 封装首选** |
+| Dexie.js | https://github.com/dexie/Dexie.js | Apache-2.0 | 官方仓库公开维护记录；README/Release 动态更新 | IndexedDB Promise API、索引、事务、版本迁移 | 仍受浏览器存储配额、驱逐、私密模式和用户清理影响 | **首发推荐默认封装，可替换** |
 | idb | https://github.com/jakearchibald/idb | ISC | 官方轻量封装；以仓库 changelog/release 为准 | 原生 IndexedDB Promise wrapper | 功能更薄，迁移/查询能力由应用自己组织 | **Dexie 的轻量备选** |
 | PWA 标准能力 | MDN：https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/ | Web 标准/浏览器实现 | MDN 持续更新 | manifest、Service Worker、离线资源、安装入口 | 不保证各浏览器安装 UI/后台能力一致 | **渐进增强，不另建客户端** |
 
@@ -55,7 +55,7 @@
 
 | 项目 | 官方仓库/资料 | 许可证 | 优势 | 风险 | Lumi 结论 |
 |---|---|---|---|---|---|
-| Rive React | https://github.com/rive-app/rive-react | MIT runtime | React Web/WASM wrapper；Rive 文件面向 Web、移动、桌面等 runtime；状态机适合咩咩 | Editor/export 与 runtime 许可分离；Free export 带 Rive splash，去除需付费计划；资产未实测 | **主角色动画首选候选** |
+| Rive React | https://github.com/rive-app/rive-react | MIT runtime | React Web/WASM wrapper；Rive 文件面向 Web、移动、桌面等 runtime；状态机适合咩咩 | Editor/export 与 runtime 许可分离；Free export 带 splash，CLI publish/push 每月有额度；资产未实测 | **有条件候选；SVG/CSS 为基础方案** |
 | Rive pricing | https://rive.app/pricing | 商业服务条款 | 官方列出不同 seat/export/publish 计划 | 费用和套餐会变，正式资产制作前需确认 | **负责人预算批准前不承诺采购** |
 | SVG/CSS | 浏览器原生技术 | 无独立 runtime license | 轻量反馈、布局动画、图标、进度反馈 | 复杂骨骼/状态机需大量手工工作 | **轻量交互直接采用** |
 | Lottie Web | https://github.com/airbnb/lottie-web | MIT | 适合已有 JSON 动画资产 | 复杂交互状态机能力不如 Rive；维护节奏需持续观察 | **仅局部复用** |
@@ -115,3 +115,26 @@
 4. PowerSync、Electric、RxDB 都不能代替 Lumi 身份、授权、教学目标、证据和掌握规则。
 5. SQLite WASM/OPFS、Rive 正式资产、Capacitor/Tauri/Electron 都未在 Lumi 项目中实测。
 6. 任何第三方依赖正式采用前仍需 SBOM、传递依赖许可证、漏洞和维护活跃度审查。
+
+
+## R2｜免费资源候选矩阵
+
+| 候选 | 免费额度/许可快照 | 风险 | Lumi 定位 |
+|---|---|---|---|
+| Cloudflare Pages | 500 builds/月；静态请求免费无限 | Functions 另受 Workers 限制 | 静态前端候选 |
+| Cloudflare Workers | 100k requests/day、10ms CPU/request | 达限拒绝/付费层 | 轻量 API 候选 |
+| Cloudflare R2 | 10GB-month、1M Class A、10M Class B/月；egress 免费 | 超额存储/操作收费 | 媒体候选 |
+| Neon PostgreSQL | 100 CU-hours/project、1GB DB、5GB egress | scale-to-zero、免费层限制 | 托管候选，供应商未定 |
+| Supabase | 500MB DB、50k MAU、5GB egress、1GB storage | 闲置暂停；Free 不含自动备份/PITR | 仅验证候选 |
+| Groq | 模型级 RPM/RPD/TPM/TPD | 429、额度/模型变化 | 免费池候选，不保证永久免费 |
+| Hugging Face Inference | 当前 Free 用户无月度推理 credits | 需购买 credits/升级 | 不作为免费默认路由 |
+| OpenAI API | 独立按模型/用量计费 | 可产生费用 | 不进入 free-only 默认池 |
+| Google STT/TTS/Vision | 官方价格页列有限免费额度 | 超额按分钟/字符/feature 计费 | 可选、可暂缓 |
+| Resend | 3k emails/月、100/day | 日限额/送达限制 | 非关键邮件候选 |
+| Rive | Free 导出带 splash；每月 50 publish/push；Runtime MIT | 去 splash 需付费计划 | 有条件采用 |
+| PostgreSQL | PostgreSQL License 宽松开源许可 | 软件免费不代表托管/备份/运维免费 | 技术推荐，未选供应商 |
+
+- **Dexie**：首发 IndexedDB 推荐默认封装，Apache-2.0；Storage Port 隔离 API，可替换。
+- **Rive**：有条件候选；Runtime MIT 不等于 Editor/导出全免费；SVG/CSS 为基础方案。
+- **PostgreSQL**：开源数据库技术推荐，不等于已批准托管服务费用。
+- 免费额度为动态快照；浏览器、PWA、跨设备、Rive 和真机兼容仍未在 Lumi 实测。

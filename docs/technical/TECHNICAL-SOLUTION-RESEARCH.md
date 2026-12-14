@@ -15,12 +15,12 @@
 建议技术组合：
 - UI：React + TypeScript；Radix Primitives + 选择性 shadcn/ui 源码；Lumi 自有设计系统。
 - Web/PWA：标准 HTTPS Web 应用、Web App Manifest、Service Worker；Workbox 可选。
-- 本地结构化数据：IndexedDB；Dexie（Apache-2.0）作为可选封装层。业务逻辑不依赖 Dexie 专有 API。
+- 本地结构化数据：IndexedDB；Dexie（Apache-2.0）作为首发推荐默认封装。业务逻辑经 Storage Port 隔离，不依赖 Dexie 专有 API。
 - 本地媒体：小型 Blob 可放 IndexedDB；大文件优先评估 OPFS；用户明确导入/导出时使用标准文件选择器。不能把 OPFS 当作用户可见文件夹。
 - 同步：Lumi 自有 API、append-only 事件/命令队列、幂等收件箱、服务端授权和领域规则；首发不把通用同步框架作为业务权威。
 - 云端：PostgreSQL 作为服务端持久化候选；具体托管服务、地域、备份、密钥和合规策略待架构设计。
 - AI：服务端 AI Gateway + Vercel AI SDK + Zod/JSON Schema；密钥不进入浏览器。
-- 咩咩：Rive React 可作为角色动画首选候选；SVG/CSS 负责轻量反馈；动画资源与学习状态/授权逻辑分离。
+- 咩咩：Rive React 是有条件的角色动画候选；Runtime MIT，但免费编辑/导出存在 splash 和发布额度限制；SVG/CSS 是不依赖付费编辑器的基础动画方案。动画资源与学习状态/授权逻辑分离。
 - 测试：Vitest + 领域规则测试 + Playwright Chromium/Firefox/WebKit + PWA 离线/存储/同步测试 + 真机响应式验收。
 
 **明确平台决策建议：**
@@ -294,3 +294,81 @@ AI 技能可控制故事背景、角色语气、讲解风格、练习呈现方�
 ## 13. 停止声明
 
 本文件仅为 Web-first 技术调研修订。没有修改应用代码、数据库、依赖或 UI；没有安装依赖、创建原型或进行真机实测；没有批准 PRD V1.1；没有合并任何 PR。技术方案须由 Lumi 项目负责人独立审核批准后，才可另行授权下一阶段。
+
+
+## R2｜完全免费用户定位：运营成本与资源保障（官方资料快照 2026-12-14）
+
+### 用户零付费与项目运营成本
+用户侧成本必须为零：不收会员费、订阅费、AI 使用费，不设付费解锁/充值，不要求用户绑定付费 API Key，不把超额费用转嫁给用户。项目侧仍可能承担主机、数据库、存储、推理、邮件、备份、安全和监控成本。当前没有批准任何长期付费服务、供应商或预算。Free tier 是供应商动态额度，不是永久免费承诺或 SLA。
+
+### 主要成本项目
+
+| 项目 | 免费路线/官方限制快照 | 耗尽风险/可能费用 | 开源替代/是否可暂缓 |
+|---|---|---|---|
+| Web 部署/CDN | Cloudflare Pages Free 每月 500 builds；静态资产请求免费且无限 | Functions 走 Workers 配额；构建数/并发有限 | Nginx/Caddy 静态托管仍需主机/流量；可先静态部署 |
+| API/边缘计算 | Cloudflare Workers Free 100,000 requests/day、CPU 10ms/request | 达限请求被拒绝；更高能力可能收费 | 自托管 Node/Rust API 仍需 VPS、带宽、安全维护；仅轻量 API 可用 |
+| PostgreSQL | Neon Free 100 CU-hours/project/月、1GB DB、5GB egress，空闲 5 分钟 scale-to-zero；Supabase Free 500MB DB、50k MAU、5GB egress，闲置项目可能暂停 | 冷启动/暂停、备份/PITR、日志、连接数限制；超额可能计费；Supabase Pro 当前起价 $25/月 | PostgreSQL 自托管仍有磁盘、备份、运维成本；Free 仅验证，真实儿童数据前须恢复/地域审查 |
+| 对象存储 | Cloudflare R2 Standard Free 10GB-month、1M Class A、10M Class B/月，互联网 egress 免费 | 超容量/操作收费；Infrequent Access 不适用 | MinIO 自托管仍需磁盘/异地副本；大视频可暂缓 |
+| AI Gateway | 自建轻量 Gateway 可用开源 SDK；托管 Gateway 额度逐家核验 | Gateway 不免除模型推理费用，日志/缓存也可能收费 | 自托管仍有主机/安全成本；Gateway 权限边界不可省 |
+| 文本模型 API | Groq Free 有模型级 RPM/RPD/TPM/TPD 限制；Hugging Face 当前 Free 用户无月度 Inference credits；OpenAI API 独立按量计费 | 429、额度耗尽、模型下架、资格限制；付费 API 按 token 计费 | 其他审核通过的免费 provider；自托管开源模型仍有 GPU/能耗/维护成本 |
+| 语音识别 | Google Cloud STT Standard（含 data logging 价格档）每月前 60 分钟免费 | 超额按分钟计费；数据记录条件需审查 | 浏览器语音/自托管模型；可暂缓，默认不上传儿童语音 |
+| 语音合成 | Google Cloud TTS Standard 每月前 4M 字符、WaveNet 前 1M 字符免费；部分 Gemini TTS 无免费额度 | 超额按字符/token 计费 | Web SpeechSynthesis/预录音；可暂缓 |
+| 图片理解 | Google Cloud Vision 多项 feature 前 1,000 units/月免费 | 多 feature 分别计量，叠加可能收费 | 开源视觉模型自托管需算力；可暂缓 |
+| 生图/视频/实时多模态 | 不将试用额度视为免费生产资源 | 按图像、分辨率、音视频秒数/token 计费 | 自托管仍有 GPU/许可/运维成本；可完全暂缓 |
+| 备份/恢复 | PostgreSQL 原生备份、pgBackRest/WAL-G 等开源工具 | 介质、快照、跨区流量和恢复演练仍可能收费；部分 Free DB 不含自动备份/PITR | 独立加密备份/异地副本；不可暂缓设计和演练 |
+| 日志/监控/安全 | Sentry 有免费计划但额度/保留会变；OpenTelemetry、Prometheus、Grafana/Loki 可自托管 | 事件/trace/日志超额或保留受限；自托管需磁盘/主机 | 自托管可选；最小安全监控不可省 |
+| 邮件/通知 | Resend Free 3,000 emails/月、100/day；Pro 页面当前 $20/月 | 日限额和送达限制 | 应用内通知/自建邮件（仍有运维成本）；非关键邮件可暂缓 |
+| 身份验证/短信 | Supabase Free 当前列 50k MAU | SMS 通常按条收费；免费 Auth 不等于短信免费 | Keycloak/Ory 自托管仍需服务器和维护；短信可暂缓，身份安全不可暂缓 |
+
+额度和价格以部署时官方页面及账户控制台为准；须审查地区、商业用途和儿童数据处理条款。免费层不等于生产 SLA。
+
+### 免费额度耗尽后的强制行为
+1. 默认 free-only。没有负责人另行批准的项目预算和付费服务端密钥时，任何按量计费 provider/model 和付费 fallback 均不可调用。
+2. 不要求用户充值、订阅、购买 credits 或绑定个人 API Key。
+3. 只可切换到已审核隐私/条款/地区且当前确有免费额度的供应商；切换时重新授权和过滤字段。
+4. 全部免费资源不可用时明确提示 AI 暂不可用/稍后重试，遵守 retry-after，有限退避，不无限重试、不伪装成功。
+5. 已下载课程、资料、笔记、复习队列、原始答题记录、作品和进度仍可读写；AI 失败不得回滚/删除学习数据。
+6. 语音、生图、视频、实时语音可关闭；核心离线学习不依赖在线 AI。
+7. 无 AI 不代表未掌握；缺少题目依据/评分规则时不得产生掌握结论。
+
+### 运营费用保护
+- 默认关闭自动升级/自动充值；供应商支持账户级 hard spending cap 时必须开启。无真实账单硬上限的服务不得承载不可控生产流量；应用层限流不等于账单硬上限。
+- 供应商账单闸门 + Lumi 自有预算账本；按 provider/model/purpose 记录请求、token、图像/音频单位、估算费用和账单对账，不记录儿童正文。
+- 50%/75%/90% 告警；达到负责人未来批准的硬上限即关闭可计费路由。金额待批准，不虚构。
+- 服务端按操作者、设备、学习者、供应商、模型设置 RPM、并发、日/月请求和 token 上限。
+- 限制输入/输出 token、图片数量/分辨率、音频时长、视频秒数、上传大小和重试次数；429/5xx 退避熔断。
+- 路由先按用途、隐私等级、模型能力、地区、条款和免费额度余量筛选；不盲目升级模型。
+- 防滥用包括会话校验、CSRF/CORS、请求体限制、幂等键、异常峰值检测、账户/设备/IP 限流和风险挑战；IP 不是唯一身份。
+- 媒体校验文件签名/大小/分辨率/时长，分块续传、hash 去重、临时对象过期和用户删除。
+- 数据库分页、索引、连接池、增量游标和归档，避免全量同步。
+- 备份必须加密、独立凭据、独立故障域副本和定期恢复演练；不得为降本取消关键备份。
+- 费用耗尽先停生图/视频/实时语音和非关键 AI；保留身份授权、学习写入、同步、导出、删除、读取和恢复。
+
+### 多供应商免费模型池
+Lumi 定义供应商无关的 ModelCapability、ProviderAdapter、ProviderPolicy、QuotaSnapshot、RoutingDecision。配额按 provider/model 独立记录官方来源、账户实测额度、重置周期、核验时间、剩余量和可信度；无法确认剩余量即视为不可确认免费并拒绝调用。只允许通过儿童隐私、数据地区、用途审查的白名单。每次调用、重试和切换均重新校验身份/授权和字段过滤。教学引擎不依赖供应商模型 ID；长期记忆、进度、目标、证据和规则由 Lumi 自有数据模型保存。自托管开源模型也有算力、能耗、存储、网络、许可和运维成本。
+
+### R1 技术建议统一
+- **Dexie**：首发 IndexedDB 推荐默认封装（Apache-2.0），不是领域层依赖或可靠性保障；Repository/Storage Port 隔离 API，未来可替换。
+- **Rive**：有条件角色动画方案。Runtime MIT；Free 导出带 splash，CLI 每月 publish/push 有额度，去 splash 需付费计划。不能接受 splash/额度时，SVG/CSS 是不依赖付费编辑器的基础方案。
+- **PostgreSQL**：推荐开源数据库技术，不代表已选 Neon、Supabase 或其他托管商，也不代表批准付费；自托管仍有成本。
+- 所有浏览器、PWA、IndexedDB/OPFS、SQLite WASM、同步、Rive 和真实设备兼容性仍未在 Lumi 实测。
+- Free tier 是动态快照，不是永久免费、无限额度或 SLA。
+
+### 负责人待决事项
+项目是否承担运营成本、预算硬上限、免费模型白名单、数据地区/条款、Rive splash 接受度、生产数据库/对象存储/备份供应商及额度耗尽公告策略均待负责人批准。本轮不授权采购。
+
+### 官方价格、额度、许可来源
+- Cloudflare Pages: https://developers.cloudflare.com/pages/platform/limits/
+- Cloudflare Pages Functions: https://developers.cloudflare.com/pages/functions/pricing/
+- Cloudflare Workers: https://developers.cloudflare.com/workers/platform/limits/
+- Cloudflare R2: https://developers.cloudflare.com/r2/pricing/
+- Neon: https://neon.com/docs/introduction/plans
+- Supabase: https://supabase.com/pricing ; https://supabase.com/docs/guides/platform/billing-on-supabase ; https://supabase.com/kb/faqs/platform/egress-cost
+- PostgreSQL license: https://www.postgresql.org/about/licence/
+- Hugging Face: https://huggingface.co/docs/inference-providers/pricing
+- Groq: https://console.groq.com/docs/rate-limits
+- OpenAI API: https://developers.openai.com/api/docs/pricing
+- Google STT/TTS/Vision: https://cloud.google.com/speech-to-text/pricing ; https://cloud.google.com/text-to-speech/pricing ; https://cloud.google.com/vision/pricing
+- Resend: https://resend.com/pricing
+- Rive: https://rive.app/pricing ; https://github.com/rive-app/rive-react/blob/main/LICENSE
+- OpenTelemetry/Prometheus/Grafana Loki: https://opentelemetry.io/ ; https://prometheus.io/ ; https://grafana.com/oss/loki/
