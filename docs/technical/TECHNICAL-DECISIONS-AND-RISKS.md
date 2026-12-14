@@ -104,7 +104,7 @@
 
 ## 7. 咩咩动画建议
 
-- Rive React 适合 React Web/WASM，作为咩咩角色动画首选候选；Rive 文件可在多个平台 runtime 使用，但各端仍需独立性能/输入验收。
+- Rive React 是咩咩角色动画的有条件候选；Rive 文件可在多个平台 runtime 使用，但各端仍需独立性能/输入验收。只有接受 Free 导出 splash 和 publish/push 月度额度时才使用免费编辑计划；否则基础动画采用 SVG/CSS，不把付费 Editor 当作首发前提。
 - Rive runtime MIT 不等于 Editor/导出资产免费无条件。官方 pricing 当前说明 Free 导出含 Rive splash，去除 splash 需付费计划；正式制作前负责人确认预算和许可。
 - SVG/CSS 处理轻量状态反馈；Lottie 只复用已有资产。
 - 业务层只向动画层传递有限状态枚举；动画资源、角色状态机和学习规则彻底分离。
