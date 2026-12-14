@@ -229,3 +229,8 @@
 | C-10 | Free DB 暂停/无备份 | 极高 | 生产准入、独立备份、恢复演练 |
 
 预算、供应商白名单、数据地区、Rive splash 接受度、生产 DB/对象存储/备份供应商和额度耗尽公告策略均待负责人批准。本轮不授权采购。
+
+
+### R2 官方证据入口与零费用边界
+
+用户侧费用恒为零，免费额度是项目侧可选资源而非永久承诺。运营成本由项目侧识别；本轮未批准付费服务或供应商。官方快照入口见技术调研报告第 12.9 节，主要包括 Cloudflare Pages/Workers/R2、Neon、Supabase、PostgreSQL License、Groq、Hugging Face、OpenAI API、Google Cloud STT/TTS/Vision、Resend 和 Rive 官方页面。所有额度在上线前重新核验。

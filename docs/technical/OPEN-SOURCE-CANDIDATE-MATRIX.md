@@ -138,3 +138,19 @@
 - **Rive**：有条件候选；Runtime MIT 不等于 Editor/导出全免费；SVG/CSS 为基础方案。
 - **PostgreSQL**：开源数据库技术推荐，不等于已批准托管服务费用。
 - 免费额度为动态快照；浏览器、PWA、跨设备、Rive 和真机兼容仍未在 Lumi 实测。
+
+
+### 9.2 免费运营成本的解释和官方证据入口
+
+用户使用成本必须为零；本矩阵列出的免费额度仅是项目可能使用的临时资源，不代表永久免费或容量保障。额度耗尽不得自动付费或要求用户充值；运营成本由项目侧识别和控制，当前未批准任何供应商或预算。
+
+官方核验入口：
+- Pages / Workers / R2: https://developers.cloudflare.com/pages/platform/limits/ ; https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/r2/pricing/
+- PostgreSQL 托管候选: https://neon.com/docs/introduction/plans ; https://supabase.com/pricing
+- 模型 API: https://console.groq.com/docs/rate-limits ; https://huggingface.co/docs/inference-providers/pricing ; https://developers.openai.com/api/docs/pricing
+- Google STT/TTS/Vision: https://cloud.google.com/speech-to-text/pricing ; https://cloud.google.com/text-to-speech/pricing ; https://cloud.google.com/vision/pricing
+- 邮件: https://resend.com/pricing
+- Rive: https://rive.app/pricing ; https://github.com/rive-app/rive-react/blob/main/LICENSE
+- PostgreSQL license: https://www.postgresql.org/about/licence/
+
+PostgreSQL 仅是数据库技术推荐，未选定 Neon、Supabase 或其他托管供应商，也未批准付费托管。免费额度和价格均需在部署日重新核验。
